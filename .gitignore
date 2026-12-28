@@ -12,3 +12,6 @@ reply.txt
 sales.txt
 support.txt
 spam.txt
+
+# your secret key (bonus lesson)
+key.json

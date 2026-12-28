@@ -85,6 +85,12 @@ For Days 22 to 30, open <http://localhost:5000> in your browser after you start 
 | [29](Day_29) | Put it online |
 | [30](Day_30) | Your complete AI assistant |
 
+**Bonus**
+
+| Video | Lesson |
+|---|---|
+| [Bonus](Bonus_Shared_Hosting) | No server? Use shared hosting |
+
 ## If something goes wrong
 
 | Problem | What to do |
@@ -95,6 +101,7 @@ For Days 22 to 30, open <http://localhost:5000> in your browser after you start 
 
 ## Good to know
 
+- To publish Day 30, `policy.txt` must be inside the `site` folder. The project file here does this for you.
 - AI can make mistakes. Always check important answers.
 - Never open Ollama (port 11434) to the internet. It has no password.
 - Day 28 saves names and emails in `enquiries.csv`. Keep that file private.
