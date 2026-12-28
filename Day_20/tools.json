@@ -1,0 +1,14 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "find_order",
+      "description": "Find a customer order by its number",
+      "parameters": {
+        "type": "object",
+        "properties": { "number": { "type": "string", "description": "The order number" } },
+        "required": ["number"]
+      }
+    }
+  }
+]

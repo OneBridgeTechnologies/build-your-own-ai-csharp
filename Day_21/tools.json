@@ -1,0 +1,27 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "find_order",
+      "description": "Find a customer order by its number",
+      "parameters": {
+        "type": "object",
+        "properties": { "number": { "type": "string", "description": "The order number" } },
+        "required": ["number"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "change_day",
+      "description": "Change the delivery day of an order",
+      "parameters": {
+        "type": "object",
+        "properties": { "number": { "type": "string", "description": "The order number" },
+                        "day": { "type": "string", "description": "The new day" } },
+        "required": ["number", "day"]
+      }
+    }
+  }
+]

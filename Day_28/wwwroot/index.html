@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.svg" alt="" width="56" height="56">
+    <strong>Sunny Cafe</strong>
+  </header>
+
+  <main>
+    <div>
+      <h1>Good coffee, close to you</h1>
+      <p>Fresh coffee and warm food in Brisbane. Monday to Friday, 9 am to 5 pm.</p>
+    </div>
+
+    <section id="chat" aria-label="Chat">
+      <div id="messages" aria-live="polite"></div>
+      <form id="form">
+        <input id="text" placeholder="Ask us anything" autocomplete="off" maxlength="500" required>
+        <button>Send</button>
+      </form>
+      <button id="open" type="button">Leave a message</button>
+      <form id="enquiry" hidden>
+        <input name="name" placeholder="Your name"
+               aria-label="Your name" maxlength="100" required>
+        <input name="email" type="email" placeholder="Your email"
+               aria-label="Your email" maxlength="200" required>
+        <textarea name="message" placeholder="Your message"
+                  aria-label="Your message" maxlength="1000" required></textarea>
+        <small>We use your details only to answer you.</small>
+        <button>Send to our team</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="chat.js"></script>
+</body>
+</html>

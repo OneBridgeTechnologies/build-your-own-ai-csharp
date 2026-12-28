@@ -1,0 +1,8 @@
+Brisbane Beans
+Invoice 1042
+
+Coffee beans   4 at $30 each
+Paper cups     2 at $15 each
+Milk          10 at $3 each
+
+Total to pay: $180

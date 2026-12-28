@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+site/
+
+# files that the lessons create
+history.json
+bookings.csv
+enquiries.csv
+changes.txt
+reply.txt
+sales.txt
+support.txt
+spam.txt

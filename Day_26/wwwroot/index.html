@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.svg" alt="" width="56" height="56">
+    <strong>Sunny Cafe</strong>
+  </header>
+
+  <main>
+    <div>
+      <h1>Good coffee, close to you</h1>
+      <p>Fresh coffee and warm food in Brisbane. Monday to Friday, 9 am to 5 pm.</p>
+    </div>
+
+    <section id="chat" aria-label="Chat">
+      <div id="messages" aria-live="polite"></div>
+      <form id="form">
+        <input id="text" placeholder="Ask us anything" autocomplete="off" required>
+        <button>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="chat.js"></script>
+</body>
+</html>
