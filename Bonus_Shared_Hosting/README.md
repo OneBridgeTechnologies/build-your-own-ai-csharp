@@ -5,7 +5,7 @@ Shared hosting can't run Ollama. In this version the AI runs on Ollama's online 
 ## Get ready
 
 1. Make an account at [ollama.com](https://ollama.com), then create a key at <https://ollama.com/settings/keys>.
-2. Check the prices at <https://ollama.com/pricing>. You may pay for each message.
+2. Check the prices at <https://ollama.com/pricing>, and add a small credit to your account. In our test, a new account with no credit got no answer (error 402). You can leave auto-reload off.
 3. In this folder, make a copy of `key.example.json`, and call the copy `key.json`.
 4. Open `key.json` and paste your key inside.
 
@@ -32,6 +32,21 @@ dotnet publish -c Release -o site
 ```
 
 Upload everything inside the `site` folder. Check that `key.json` and `policy.txt` are there too.
+
+## Where does the answer come from?
+
+The facts come from your own `policy.txt`. Your C# code sends them to the online AI with every question, and the AI writes the answer. If the answer is not in the file, the bot says: Sorry, I don't know.
+
+## If you see "Sorry, I can't answer right now"
+
+Look for a number in the black window.
+
+| Number | What to do |
+|---|---|
+| 401 | Check the key in `key.json` |
+| 402 | Add credit to your Ollama account |
+| 404 | Check the name of the model in `Program.cs` |
+| 429 | Wait a moment, then try again |
 
 ## Good to know
 
