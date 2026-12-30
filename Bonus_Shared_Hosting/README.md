@@ -13,6 +13,10 @@ Shared hosting can't run Ollama. In this version the AI runs on Ollama's online 
 
 ## Try it on your PC
 
+Double-click `RUN.bat`. The first time, it makes `key.json` and opens it, so you can paste your key.
+
+Or type:
+
 ```
 dotnet run
 ```

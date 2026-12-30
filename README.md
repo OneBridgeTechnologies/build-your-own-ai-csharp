@@ -4,32 +4,88 @@ The code for the 30-day video course by [One Bridge Technologies](https://onebri
 
 You start with an empty folder. After 30 short lessons you have your own AI assistant on a website. The AI runs on your own computer, so there is no monthly fee and no API key.
 
+## Start here
+
+1. On this page, click the green **Code** button, then **Download ZIP**.
+2. Right-click the ZIP file and choose **Extract All**. Please don't run the files inside the ZIP.
+3. Open the new folder and double-click **`INSTALL.bat`**. It installs what is missing, and skips what you already have.
+4. When you see **FINISHED**, open the folder **`Day_01`** and double-click **`RUN.bat`**.
+
+Every lesson has its own guide with every step. Click a lesson below to read it.
+
+**Windows protected your PC?** Windows can show this for files from the internet. Right-click the file and choose **Edit** to read what it does. If you are happy with it, click **More info**, then **Run anyway**.
+
 ## What you need
 
 - Windows 10 (22H2 or newer) or Windows 11
 - 8 GB of RAM or more, and about 15 GB of free space
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [VS Code](https://code.visualstudio.com)
-- [Ollama](https://ollama.com/download)
+- Internet for the installation
 
-Then download the AI model:
+`INSTALL.bat` installs these for you. You can also install them yourself:
 
-```
-ollama pull llama3.2
-```
-
-Some lessons need one more model:
-
-| Lessons | Command |
+| Program | What it does |
 |---|---|
-| Day 13 | `ollama pull llama3.2:1b` |
-| Days 15 to 18 | `ollama pull nomic-embed-text` |
+| [.NET 10 SDK](https://dotnet.microsoft.com/download) | runs the code |
+| [VS Code](https://code.visualstudio.com) | to read and change the code |
+| [Ollama](https://ollama.com/download) | runs the AI on your PC |
 
-## How to run a lesson
+Then download the AI models:
 
-1. On this page, click **Code**, then **Download ZIP**, and unzip it.
-2. Open Command Prompt in the folder of the day, for example `Day_03`.
-3. Type `dotnet run`.
+| Model | Lessons | Command |
+|---|---|---|
+| `llama3.2` | most lessons | `ollama pull llama3.2` |
+| `llama3.2:1b` | Day 13 | `ollama pull llama3.2:1b` |
+| `nomic-embed-text` | Days 15 to 18 | `ollama pull nomic-embed-text` |
+
+## The batch files: what they do and how to use them
+
+A batch file (`.bat`) is a small text file with commands for Windows. You double-click it, and it types the commands for you. To read one before you use it, right-click it and choose **Edit**.
+
+### INSTALL.bat
+
+Use it **once**, before your first lesson.
+
+1. Double-click `INSTALL.bat` in the main folder.
+2. Read the short text, then press any key to start.
+3. If it asks you to agree to terms, read them, then type Y and press Enter. If Windows asks for permission to install a program, check the name, then click **Yes**.
+4. Wait for **FINISHED**. The downloads are large, so this can take a while.
+
+What it does, step by step:
+
+| Step | What happens |
+|---|---|
+| 1 of 4 | Looks for the .NET 10 SDK, and installs it if it is missing |
+| 2 of 4 | Looks for VS Code, and installs it if it is missing |
+| 3 of 4 | Looks for Ollama, installs it if it is missing, and starts it |
+| 4 of 4 | Downloads the three AI models that you don't have yet |
+
+It uses **winget**, the installer tool from Microsoft. If something stops, start it again. It skips the parts that are ready.
+
+### RUN.bat
+
+Use it **every time** you want to run a lesson. Each lesson folder has its own.
+
+1. Open the folder of the lesson, for example `Day_02`.
+2. Double-click `RUN.bat`.
+3. The window shows what to type. For Days 22 to 30, your browser opens the page.
+4. To stop, press Ctrl + C. If it asks *Terminate batch job (Y/N)?*, type Y and press Enter.
+
+What it does, step by step:
+
+1. Checks that .NET is installed.
+2. Starts Ollama, if it is not running.
+3. Downloads the AI model of the lesson, if it is missing.
+4. Starts the program with `dotnet run`.
+
+### Remove everything
+
+Open Windows **Settings**, then **Apps**, then **Installed apps**. There you can uninstall Ollama, VS Code and .NET. To free the space of a model, type `ollama rm llama3.2` before you uninstall Ollama.
+
+## Run a lesson without the batch file
+
+1. Open the folder of the lesson, for example `Day_03`.
+2. Click the address bar at the top of the window, type `cmd`, and press Enter.
+3. Type `dotnet run` and press Enter.
 
 For Days 22 to 30, open <http://localhost:5000> in your browser after you start the program. Press Ctrl + C to stop it.
 
