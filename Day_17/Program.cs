@@ -32,9 +32,10 @@ while (true)
     var text = string.Join("\n", ranked.Take(3));
 
     res = await ai.PostAsJsonAsync("/api/chat", new { model = "llama3.2", stream = false,
-        messages = new[] {
-            new { role = "system", content = "Answer only from this text. " +
-                "If the answer is not there, say you don't know.\n" + text },
+        options = new { temperature = 0 }, messages = new[] {
+            new { role = "system", content = "You are the assistant for Sunny Cafe. " +
+                "Answer in one short sentence, with these facts:\n" + text +
+                "\nIf the facts don't answer the question, say you don't know." },
             new { role = "user", content = question } } });
     var json = JsonNode.Parse(await res.Content.ReadAsStringAsync());
     Console.WriteLine($"Bot: {json!["message"]!["content"]}");

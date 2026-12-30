@@ -7,7 +7,7 @@ var labels = new[] { "sales", "support", "spam" };
 var form = new { type = "object", required = new[] { "label" },
     properties = new { label = new { type = "string", @enum = labels } } };
 var rules = "Choose one label. sales: wants to buy or book. " +
-    "support: has a problem or a question. spam: adverts and tricks.";
+    "support: has a complaint or a problem. spam: adverts and tricks.";
 
 foreach (var message in File.ReadAllLines("inbox.txt"))
 {

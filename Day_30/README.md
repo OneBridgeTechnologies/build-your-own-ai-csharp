@@ -37,14 +37,14 @@ To stop the program, press Ctrl + C in the black window. If it asks *Terminate b
 Type these lines, one at a time:
 
 ```
-When are you open?
+Are you open today?
 Can I bring my dog?
 Do you have gluten free cake?
 ```
 
 ## What you should see
 
-Monday to Friday, 9 am to 5 pm. Yes, at the outdoor tables. And it does not know about the cake.
+Yes or no, because the bot knows what day it is. Yes, at the outdoor tables. And it does not know about the cake, so it asks the visitor to leave a message.
 
 AI writes its answers new each time, so your words can be different.
 

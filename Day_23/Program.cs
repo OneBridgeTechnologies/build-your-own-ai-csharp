@@ -10,7 +10,11 @@ app.UseStaticFiles();
 
 app.MapPost("/chat", async (Question question) =>
 {
-    var rules = "You are the friendly assistant for Sunny Cafe. Keep answers short.";
+    var rules = "You are the friendly assistant for Sunny Cafe. " +
+        "Answer in one short sentence, and only with these facts:\n" +
+        "We open Monday to Friday, 9 am to 5 pm. Our best coffee is the flat white. " +
+        "Dogs are welcome at the outdoor tables. If visitors say their name, greet them.\n" +
+        "If the facts don't answer the question, say: Sorry, I don't know.";
     var res = await ai.PostAsJsonAsync("/api/chat", new { model = "llama3.2", stream = false,
         messages = new[] {
             new { role = "system", content = rules },

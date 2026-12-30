@@ -16,9 +16,10 @@ var app = builder.Build();
 var ai = new HttpClient { BaseAddress = new("http://localhost:11434"),
     Timeout = TimeSpan.FromMinutes(5) };
 var chats = new ConcurrentDictionary<string, JsonArray>();
-var rules = "You are the friendly assistant for Sunny Cafe. Answer in one or two short sentences. " +
-    "Answer only from this text. If the answer is not there, say you don't know, " +
-    "and tell the visitor to use Leave a message.\n" + File.ReadAllText("policy.txt");
+var rules = "You are the friendly assistant for Sunny Cafe. " +
+    "Answer in one short sentence, and only with these facts:\n" +
+    File.ReadAllText("policy.txt") +
+    "If the facts don't answer the question, say: Sorry, I don't know. Please leave a message.";
 
 app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
@@ -38,7 +39,7 @@ app.MapPost("/chat", async (Question question, HttpContext web) =>
         { HttpOnly = true, Secure = web.Request.IsHttps });
 
     var history = chats.GetOrAdd(id, _ => new JsonArray(
-        new JsonObject { ["role"] = "system", ["content"] = rules }));
+        new JsonObject { ["role"] = "system", ["content"] = $"Today is {DateTime.Now.DayOfWeek}. {rules}" }));
     history.Add(new JsonObject { ["role"] = "user", ["content"] = question.Text });
 
     try

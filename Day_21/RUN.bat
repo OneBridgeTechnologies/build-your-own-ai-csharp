@@ -30,7 +30,7 @@ cls
 echo Day 21 - An assistant that does several steps
 echo.
 echo Type this:
-echo   My order is 1042. Can it come on Saturday?
+echo   Please find order 1042, and change the day to Saturday.
 echo   y
 echo To stop, press Ctrl + C.
 echo.

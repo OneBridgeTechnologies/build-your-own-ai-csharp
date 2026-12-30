@@ -35,13 +35,13 @@ To stop the program, press Ctrl + C in the black window. If it asks *Terminate b
 Type these lines, one at a time:
 
 ```
-My order is 1042. Can it come on Saturday?
+Please find order 1042, and change the day to Saturday.
 y
 ```
 
 ## What you should see
 
-The steps on the screen, and the question: Allow this change? If you type y, the change is saved in `changes.txt`. If you type n, nothing changes.
+The tools on the screen, and the question: Allow this change? If you type y, the change is saved in `changes.txt`, and the program says that it is done. If you type n, nothing changes.
 
 AI writes its answers new each time, so your words can be different.
 

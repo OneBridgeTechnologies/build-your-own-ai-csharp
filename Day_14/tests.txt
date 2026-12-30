@@ -1,4 +1,4 @@
 How long do I have to return an item?|7 days
-Do you deliver to Perth?|Brisbane
+Where do you deliver?|Brisbane
 What time do you open?|9
 Are you open on Saturday?|closed
